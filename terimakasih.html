@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Permasalahan Selesai - DANA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dana: '#0081ff',
+                        'dana-terang': '#3399ff',
+                        'dana-gelap': '#0066cc',
+                        'dana-muda': '#E8F3FF',
+                        sukses: '#10b981',
+                    },
+                    fontFamily: {
+                        sans: ['Arial', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .perspective {
+                perspective: 1200px;
+            }
+            .preserve-3d {
+                transform-style: preserve-3d;
+            }
+            .translate-z-4 { transform: translateZ(4px); }
+            .translate-z-8 { transform: translateZ(8px); }
+            .translate-z-12 { transform: translateZ(12px); }
+            .rotate-x-1 { transform: rotateX(1deg); }
+            
+            .shadow-3d {
+                box-shadow: 
+                    0 10px 25px rgba(0, 0, 0, 0.15),
+                    0 4px 12px rgba(0, 129, 255, 0.1),
+                    inset 0 -2px 5px rgba(0, 0, 0, 0.08);
+            }
+            .header-3d {
+                box-shadow: 
+                    0 8px 20px rgba(0, 129, 255, 0.4),
+                    inset 0 -3px 6px rgba(0, 0, 0, 0.15);
+                transform: perspective(800px) rotateX(-1deg);
+            }
+            .animasi-centang {
+                animation: centangMasuk 0.8s ease-out 0.2s both;
+            }
+            .animasi-teks {
+                animation: teksMuncul 0.8s ease-out 0.6s both;
+            }
+            @keyframes centangMasuk {
+                from {
+                    transform: scale(0) translateZ(0);
+                    opacity: 0;
+                }
+                to {
+                    transform: scale(1) translateZ(12px);
+                    opacity: 1;
+                }
+            }
+            @keyframes teksMuncul {
+                from {
+                    transform: translateY(20px) translateZ(0);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateY(0) translateZ(8px);
+                    opacity: 1;
+                }
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-100 via-blue-50 to-slate-200 min-h-screen font-sans antialiased m-0 perspective overflow-x-hidden">
+    <!-- Kontainer Utama -->
+    <div class="w-full min-h-screen bg-white preserve-3d">
+        <!-- Header -->
+        <div class="bg-gradient-to-br from-dana via-dana-terang to-dana-gelap p-5 flex items-center header-3d preserve-3d">
+            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3 translate-z-4 shadow-inner">
+                <img src="q.png" alt="Logo DANA" class="w-7 h-7 object-contain">
+            </div>
+            <h1 class="text-white text-xl font-bold translate-z-6 drop-shadow-sm">DANA</h1>
+        </div>
+
+        <!-- Konten Utama -->
+        <div class="flex flex-col items-center justify-center px-6 py-16 text-center preserve-3d min-h-[70vh]">
+            <!-- Ikon Centang Sukses -->
+            <div class="w-32 h-32 bg-gradient-to-br from-sukses to-emerald-500 rounded-full flex items-center justify-center mb-8 shadow-3d animasi-centang">
+                <svg class="w-16 h-16 text-white translate-z-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+
+            <!-- Teks Utama -->
+            <div class="animasi-teks">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-3 translate-z-4">
+                    Terima Kasih!
+                </h2>
+                <p class="text-lg text-gray-600 mb-2 translate-z-4">
+                    Permasalahan Anda telah selesai diproses mohon di tunggu 30 mnit 
+                </p>
+                <p class="text-dana font-medium mb-8 translate-z-4">
+                    Akun DANA Anda dapat digunakan kembali dengan normal
+                </p>
+
+                <!-- Tombol Kembali -->
+                <button onclick="window.location.href='index.html'" 
+                        class="w-full max-w-xs bg-dana hover:bg-dana-terang text-white font-bold py-4 px-8 rounded-xl text-lg transition-all duration-300 preserve-3d translate-z-6 shadow-3d hover:shadow-3d hover:translate-z-10 hover:-translate-y-1 active:translate-z-2 active:scale-98">
+                    Kembali ke Beranda
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="absolute bottom-0 left-0 right-0 p-4 text-center text-gray-500 text-sm">
+            <p>&copy; 2026 PT Espay Debit Indonesia Koe. Semua hak dilindungi.</p>
+        </div>
+    </div>
+</body>
+</html>
